@@ -1,0 +1,121 @@
+PIXEL MOTION LAB - SETUP GUIDE (ek baar karna hai, ~30 minute)
+=================================================================
+Is se app AAP KE APNE Gmail par hamesha ke liye free chalegi.
+Claude Pro khatam ho jaye tab bhi app band nahi hogi.
+
+Zaroori: Computer ya phone ka Chrome browser. Computer par aasaan hai.
+
+-----------------------------------------------------------------
+STEP 1 - Zip kholo
+-----------------------------------------------------------------
+PixelMotionLab_APP.zip ko extract karo. Andar 18 files hain
+(index.html, app.js, config.js ...). Inhe kahin save rakho.
+
+-----------------------------------------------------------------
+STEP 2 - Firebase (login + approvals ke liye, FREE)
+-----------------------------------------------------------------
+1. https://console.firebase.google.com  -> apne Gmail se login.
+2. "Create a project" -> naam: pixel-motion-lab -> Google Analytics OFF -> Create.
+3. Left menu: Build > Authentication > Get started.
+   - "Google" enable karo (support email = aap ka Gmail) > Save.
+   - "Email/Password" enable karo > Save.
+4. Left menu: Build > Firestore Database > Create database
+   - Location: koi bhi (asia-south1 theek hai) > "Start in production mode" > Create.
+5. Project settings (gear icon) > "Your apps" > Web icon </>
+   - Naam: pml > Register app.
+   - Ek code dikhega: const firebaseConfig = { apiKey: "...", authDomain: "...", ... };
+   - Ye { ... } wala hissa copy karo.
+
+-----------------------------------------------------------------
+STEP 3 - config.js bharo
+-----------------------------------------------------------------
+config.js kholo (kisi bhi text editor me) aur aisa bana do:
+
+window.PML_CONFIG = {
+  firebase: { apiKey: "....", authDomain: "....", projectId: "....", storageBucket: "....", messagingSenderId: "....", appId: "...." },
+  owners: ['aapka.main@gmail.com', 'aapka.dusra@gmail.com'],
+  days: 30
+};
+
+- owners = aap ke 2 Gmail (3 tak). Ye KABHI expire nahi honge aur
+  inhe "Approvals" page dikhega jahan requests accept karte ho.
+- Baaki har naya Gmail: request bhejega -> aap approve karoge ->
+  1 mahina (ya 3 mahine / unlimited, jo aap chuno) -> phir expire.
+
+(Ya mujhe dono Gmail bhej do, main config.js bhar ke de dunga.)
+
+-----------------------------------------------------------------
+STEP 4 - Firestore rules (security)
+-----------------------------------------------------------------
+1. App kholne ke baad (Step 6), owner Gmail se login karo.
+2. More tab > Approvals > "Firestore rules" > Copy rules.
+3. Firebase > Firestore Database > Rules tab > sab mita ke paste > Publish.
+(Rules me aap ke owner Gmail khud aa jate hain.)
+
+-----------------------------------------------------------------
+STEP 5 - App ko free host karo (GitHub Pages)
+-----------------------------------------------------------------
+1. https://github.com  -> apne Gmail se free account banao.
+2. "+" > New repository > naam: pixel-motion-lab > Public > Create.
+3. "uploading an existing file" > zip ki SAARI files drag karo > Commit changes.
+4. Repository > Settings > Pages > Branch: main, folder: / (root) > Save.
+5. 1-2 minute baad link milega:  https://AAPKA-NAAM.github.io/pixel-motion-lab/
+
+-----------------------------------------------------------------
+STEP 6 - Link ko Firebase me allow karo
+-----------------------------------------------------------------
+Firebase > Authentication > Settings > Authorized domains > Add domain:
+   AAPKA-NAAM.github.io
+
+-----------------------------------------------------------------
+STEP 7 - Phone par install
+-----------------------------------------------------------------
+Phone Chrome me link kholo > "Continue with Google" (owner Gmail) >
+menu (3 dots) > "Add to Home screen" / "Install app".
+Ab ye phone par normal app jaisi khulti hai.
+
+=================================================================
+APP KAISE CHALANI HAI
+=================================================================
+CREATE tab
+  1. Script paste karo.
+  2. Voice files add karo (order me). Voice nahi? to bhi chalega.
+  3. Style chuno: Sepia documentary / Gold frame news / Noir / Purple neon / Clean.
+     Format: YouTube 16:9, Short 9:16, Square 1:1. Music mood.
+  4. "Auto plan" (offline)  YA  "Plan with Claude/ChatGPT/Gemini":
+     Copy prompt -> AI app me paste -> uska poora jawab copy -> "Add answer".
+     Lambi script ke parts bante hain, har part ek-ek karke.
+
+ASSETS tab
+  Har photo ka ek NAAM (slot) hai, jaise  bette_davis_contract
+  - Import dabao aur photo chuno (phone ya Google Drive se).
+  - Ya photo files ka naam slot jaisa rakho (bette_davis_contract.jpg) aur
+    "Import all" - sab apni jagah khud lag jayengi.
+  - "AI prompt" - us photo ke liye image prompt copy hota hai.
+  - Channel logo (intro + corner + end card) aur apna music bhi yahin.
+  Motion khud code se lagta hai, aap ko kuch animate nahi karna.
+
+EDIT tab
+  Har scene: animation type (26 types), text, photo, sound badal sakte ho.
+  Duplicate / delete / "play from here".
+
+EXPORT tab
+  Build video -> Play preview -> Export MP4 -> Save video / Share.
+  Screen on rakho. 10 minute video = phone par ~10-25 minute.
+
+MORE tab
+  Settings (speed, captions, photo look, particles, fire embers,
+  transitions, intro/outro, volumes), 60+ sound effects library
+  (sun sakte ho, apne sounds bhi add), Projects, Approvals, Sign out.
+
+26 ANIMATIONS: title, photo, evidence, nametag, card, date, year, count,
+words, quote, file, stamp, newspaper, tv, map, timeline, bars,
+leaderboard, range, versus, icon, list, rip, sticky, glitch, cta.
+
+ZAROORI BAATEIN
+- Projects, photos, voice sirf aap ke phone me save hote hain (upload nahi hote).
+- Naye version ke liye: nayi files GitHub par dubara upload, aur sw.js me
+  VERSION 'pml-v1' ko 'pml-v2' kar do.
+- Login screen app ko lock karti hai. Code GitHub par public hota hai,
+  koi bohat technical banda code utha kar khud chala sakta hai; aam
+  log nahi. Approvals aur expiry Firebase me hi enforce hote hain.
